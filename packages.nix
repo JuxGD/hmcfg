@@ -22,6 +22,7 @@ in
       "org.kde.kdenlive"
       "app.fluxer.Fluxer"
       "dev.vencord.Vesktop"
+      "fr.natron.Natron"
     ];
   };
 }
