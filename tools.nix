@@ -33,7 +33,7 @@ in
     };
   };
 
-  home.packages = with pkgs {
+  home.packages = with pkgs; {
     kdePackages.kdenlive
     krita
     vivaldi
