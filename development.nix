@@ -8,5 +8,6 @@ in
 {
   home.packages = with pkgs; [
     godot-mono
+    vscodium-fhs
   ];
 }
