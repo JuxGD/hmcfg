@@ -53,11 +53,10 @@ in
     obsidian
     zsh
     inkscape-with-extensions
-    openai-whisper
-    piper-tts
     bitwig-studio
     element-desktop
     zoom-us
     musescore
+    teams-for-linux
   ];
 }
