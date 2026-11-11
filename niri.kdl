@@ -182,7 +182,7 @@ binds {
     }
 
     Mod+MouseBack{
-      spawn "obs-cli" "source" "toggle-mute" "Mic/Aux" "--password" "password"
+      spawn "obs-cmd" "--websocket" "obsws://localhost:4455/UoKlCwrbNL92qFDT" "audio" "toggle" "Mic/Aux"
     }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.

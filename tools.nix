@@ -58,5 +58,6 @@ in
     zoom-us
     musescore
     teams-for-linux
+    obs-cmd
   ];
 }
