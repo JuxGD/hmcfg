@@ -100,9 +100,8 @@ spawn-at-startup "waybar"
 spawn-at-startup "dunst"
 spawn-at-startup "awww-daemon"
 spawn-at-startup "xwayland-satellite"
-spawn-at-startup "solaar" "-w" "hide"
 spawn-at-startup "mpd"
-spawn-at-startup "wl-gammarelay"
+// spawn-at-startup "wl-gammarelay"
 spawn-at-startup "elephant"
 spawn-at-startup "walker" "--gapplication-service"
 spawn-at-startup "~/Scripts/setup-obs-thingy-sourcething.sh"
@@ -121,7 +120,7 @@ animations {
 
 // Open the Firefox picture-in-picture player as floating by default.
 window-rule {
-    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    match app-id=r#"floorp$"# title="^Picture-in-Picture$"
     open-floating true
 }
 
@@ -156,13 +155,8 @@ binds {
     Mod+Shift+M{
       spawn "wlogout"
     }
-    Mod+Shift+Z{
-      spawn "busctl" "--user" "--" "call" "rs.wl-gammarelay" "/" "rs.wl.gammarelay" "UpdateTemperature" "n" "-500"
-    }
-
-    Mod+Shift+X{
-      spawn "busctl" "--user" "--" "call" "rs.wl-gammarelay" "/" "rs.wl.gammarelay" "UpdateTemperature" "n" "+500"
-    }
+    
+    // i deleted the wl-gammarelay lines so just check the commit log
 
     Mod+E{
       spawn "dolphin"
@@ -173,7 +167,7 @@ binds {
     }
 
     Mod+M{
-      spawn "kitty" "ncmpcpp" "-p" "6200"
+      spawn "alacritty" "ncmpcpp" "-p" "6200"
     }
     Mod+Shift+Slash { show-hotkey-overlay; } // Basically Mod+?
 
@@ -186,9 +180,9 @@ binds {
     }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
-    Mod+Return hotkey-overlay-title="Open a Terminal: Kitty" { spawn "kitty"; }
+    Mod+Return hotkey-overlay-title="Open a Terminal: Alacrity" { spawn "alacritty"; }
     Mod+D hotkey-overlay-title="Run an Application: Walker" { spawn "walker"; }
-    // Mod+T { spawn "bash" "-c" "notify-send hello && exec kitty"; }
+    // Mod+T { spawn "bash" "-c" "notify-send hello && exec alacritty"; }
 
     XF86AudioRaiseVolume  allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1+"; }
     XF86AudioLowerVolume  allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1-"; }

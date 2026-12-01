@@ -21,6 +21,6 @@ in
     ckan
     noriskclient-launcher
     tetrio-desktop
-    inputs.apotris.legacyPackages.x86_64-linux.apotris
+    inputs.apotris.packages.x86_64-linux.apotris
   ];
 }
