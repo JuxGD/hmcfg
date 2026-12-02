@@ -125,13 +125,15 @@ window-rule {
 }
 
 // If I ever want to remove stuff from screen capture
-/-window-rule {
+window-rule {
     match app-id=r#"^org\.keepassxc\.KeePassXC$"#
     match app-id=r#"^org\.gnome\.World\.Secrets$"#
+    match app-id="KeePass"
+    match app-id="keepass"
 
     block-out-from "screen-capture"
     // Use this instead if you want them visible on third-party screenshot tools
-    block-out-from "screencast"
+    // block-out-from "screencast"
 }
 
 window-rule {
@@ -144,6 +146,12 @@ window-rule {
     match title="TETR.IO"
 
     open-fullscreen true
+}
+
+layer-rule {
+    match namespace="^notifications$"
+
+    block-out-from "screen-capture"
 }
 
 debug {
