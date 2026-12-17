@@ -7,14 +7,13 @@ let
 in
 {
   home.packages = with pkgs; [
-    godot-mono
+    godot
     vscodium-fhs
   ];
 
   home.sessionVariables = lib.mergeAttrsList [
     {
-      GODOT4_BIN = "${pkgs.godot-mono.out}/bin/godot-mono";
-
+      GODOT4_BIN = "${pkgs.godot-mono.out}/bin/godot";
     }
   ];
 }
