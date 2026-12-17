@@ -10,4 +10,11 @@ in
     godot-mono
     vscodium-fhs
   ];
+
+  home.sessionVariables = lib.mergeAttrsList [
+    {
+      GODOT4_BIN = "${pkgs.godot-mono.out}/bin/godot-mono";
+
+    }
+  ];
 }
