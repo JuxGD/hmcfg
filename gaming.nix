@@ -6,7 +6,9 @@ let
   staging = inputs.staging.legacyPackages.${pkgs.system};
 in
 {
-  nixpkgs.overlays = [ inputs.nur.overlays.default ];
+  nixpkgs.overlays = [
+    inputs.nur.overlays.default
+  ];
 
   home.packages = with pkgs; [
     prismlauncher
@@ -20,7 +22,10 @@ in
     gogdl
     ckan
     noriskclient-launcher
-    tetrio-desktop
+    (tetrio-desktop.override {
+      tetrio-plus = inputs.juxgd-nur-specifically.packages.x86_64-linux.tetrio-plus;
+      withTetrioPlus = true;
+    })
     inputs.apotris.packages.x86_64-linux.apotris
   ];
 }

@@ -15,19 +15,13 @@
 
     nix-flatpak.url = "github:gmodena/nix-flatpak";
 
-    niri-package = {
-      url = "github:urayde/niri";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    niri = {
-      url = "github:epireyn/niri-flake";
-      inputs.niri-unstable.follows = "niri-package";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nur = {
       url = "github:nix-community/NUR";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    juxgd-nur-specifically = {
+      url = "github:JuxGD/nur-packges";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -51,8 +45,7 @@
         # the path to your home.nix.
         modules = [
           inputs.nix-flatpak.homeManagerModules.nix-flatpak
-	  inputs.niri.homeModules.config
-          ./home.nix
+	  ./home.nix
           ./files.nix
           ./packages.nix
           ./terminal.nix
